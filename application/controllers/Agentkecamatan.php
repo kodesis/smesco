@@ -717,7 +717,7 @@ class AgentKecamatan extends Agent_Controller
 			return NULL;
 		}
 
-		$kecamatan_id = $agent->regency_id . $agent->subdistrict_id;
+		$kecamatan_id = $agent->subdistrict_id;
 
 		return $this->db
 			->select('id, nama_kecamatan')
