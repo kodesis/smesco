@@ -113,6 +113,7 @@
 											'staff-mitra'   => 'azure',
 											'finance-mitra' => 'cyan',
 											'tracker-mitra' => 'indigo',
+											'admin-mitra-kecamatan' => 'teal',
 										][$u->role_slug] ?? 'secondary';
 
 										$words    = explode(' ', trim($u->name));
@@ -127,6 +128,7 @@
 											'cyan'      => ['bg' => '#e3f5f9', 'color' => '#0a5f74'],
 											'indigo'    => ['bg' => '#eaecfb', 'color' => '#3a3f9e'],
 											'secondary' => ['bg' => '#f1f3f5', 'color' => '#6c757d'],
+											'teal'      => ['bg' => '#e6f5f5', 'color' => '#0d5d5d'],
 										];
 										$ac = $avatar_colors[$role_color];
 										?>

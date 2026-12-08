@@ -210,12 +210,14 @@
 						</table>
 					</div>
 
+					<!-- Pagination Footer -->
 					<?php $this->load->view('app/layouts/_pagination', compact(
 						'total',
 						'page',
 						'per_page',
 						'offset',
-						'total_pages'
+						'total_pages',
+						'base_url'
 					)); ?>
 
 				</div>

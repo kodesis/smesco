@@ -24,26 +24,58 @@ class Agents extends Authenticated_Controller
 	// INDEX
 	// ----------------------------------------------------------------
 
+	// public function index()
+	// {
+	// 	$search   = $this->input->get('q');
+	// 	$per_page = 15;
+	// 	$page     = (int) ($this->input->get('page') ?: 1);
+	// 	$offset   = ($page - 1) * $per_page;
+
+	// 	$total  = $this->M_Agent->count_paged($search);
+	// 	$agents = $this->M_Agent->get_paged_with_stats($per_page, $offset, $search);
+
+	// 	$data = [
+	// 		'title'       => 'Manajemen Agen',
+	// 		'agents'      => $agents,
+	// 		'total'       => $total,
+	// 		'per_page'    => $per_page,
+	// 		'page'        => $page,
+	// 		'search'      => $search,
+	// 		'total_pages' => ceil($total / $per_page),
+	// 		'offset' 	 => $offset,
+	// 		'base_url' 	 => site_url('agents/index'),
+	// 	];
+
+	// 	$this->render('app/pages/agents/index', $data);
+	// }
+
 	public function index()
 	{
+		$this->_check_access();
+
 		$search   = $this->input->get('q');
-		$per_page = 15;
-		$page     = (int) ($this->input->get('page') ?: 1);
-		$offset   = ($page - 1) * $per_page;
+		// print_r($role);exit;
 
-		$total  = $this->M_Agent->count_paged($search);
-		$agents = $this->M_Agent->get_paged_with_stats($per_page, $offset, $search);
+		$total = $this->M_Agent->count_paged($search);
 
-		$data = [
-			'title'       => 'Manajemen Agen',
-			'agents'      => $agents,
-			'total'       => $total,
-			'per_page'    => $per_page,
-			'page'        => $page,
-			'search'      => $search,
-			'total_pages' => ceil($total / $per_page),
-			'offset' 	 => $offset,
-		];
+		// ✅ Satu baris — semua pagination dihitung otomatis
+		$paginate = $this->paginate($total, 15, [
+			'q'      => $search,
+		]);
+
+		// print_r($status);exit;
+		$agents = $this->M_Agent->get_paged_with_stats(
+			$paginate['per_page'],
+			$paginate['offset'],
+			$search,
+		);
+
+		$data = array_merge([
+			'title'         => 'Manajemen Agen',
+			'agents'         => $agents,
+			'total'         => $total,
+			'search'        => $search,
+		], $paginate);
 
 		$this->render('app/pages/agents/index', $data);
 	}

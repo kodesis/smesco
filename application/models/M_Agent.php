@@ -171,7 +171,7 @@ class M_Agent extends MY_Model
 				->group_end();
 		}
 
-		$this->db->order_by('a.created_at', 'DESC')->limit($limit, $offset);
+		$this->db->order_by('a.name', 'ASC')->limit($limit, $offset);
 
 		return $this->db->get()->result();
 	}
