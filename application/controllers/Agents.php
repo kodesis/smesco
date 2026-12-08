@@ -82,7 +82,7 @@ class Agents extends Authenticated_Controller
 		$this->form_validation->set_rules('province_id',    'Provinsi',   'required|trim');
 		$this->form_validation->set_rules('regency_id',     'Kota/Kab',   'required|trim');
 		$this->form_validation->set_rules('subdistrict_id', 'Kecamatan',  'required|trim');
-		$this->form_validation->set_rules('city_id',        'Hub Kargo',  'required|trim');
+		// $this->form_validation->set_rules('city_id',        'Hub Kargo',  'required|trim');
 		$this->form_validation->set_rules('address',        'Alamat',     'trim');
 		$this->form_validation->set_rules('phone',          'Telepon',    'trim|max_length[30]');
 		$this->form_validation->set_rules('email',          'Email Agen', 'trim|valid_email|max_length[150]');
@@ -92,20 +92,14 @@ class Agents extends Authenticated_Controller
 			$regency_id     = $this->input->post('regency_id');
 			$subdistrict_id = $this->input->post('subdistrict_id');
 
-			// 1. Generate kode otomatis berbasis kecamatan (subdistrict_id)
-			$code = $this->M_Agent->get_next_sequence_by_subdistrict($subdistrict_id);
+			$subdistrict = $this->db->get_where('mt_kecamatan', ['id' => $subdistrict_id])->row();
+			$sub_code    = (!empty($subdistrict) && !empty($subdistrict->code)) ? $subdistrict->code : $subdistrict_id;
 
-			// 2. Handle collision jika ada race condition (concurrent submission)
-			if ($this->M_Agent->code_exists($code)) {
-				$subdistrict = $this->db->get_where('subdistricts', ['id' => $subdistrict_id])->row();
-				$sub_code    = (!empty($subdistrict) && !empty($subdistrict->code)) ? $subdistrict->code : $subdistrict_id;
+			$count = $this->db
+				->where('subdistrict_id', $subdistrict_id)
+				->count_all_results('agents');
 
-				$count = $this->db
-					->where('subdistrict_id', $subdistrict_id)
-					->count_all_results('agents');
-
-				$code = 'SMC-' . $sub_code . '.' . str_pad($count + 1, 3, '0', STR_PAD_LEFT);
-			}
+			$code = 'SMC-' . $sub_code . '.' . str_pad($count + 1, 3, '0', STR_PAD_LEFT);
 
 			$insert = [
 				'name'           => $this->input->post('name'),

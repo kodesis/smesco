@@ -53,7 +53,7 @@
 						<input type="text" name="name"
 							class="form-control <?= form_error('name') ? 'is-invalid' : '' ?>"
 							value="<?= set_value('name') ?>"
-							placeholder="Masukkan nama lengkap">
+							placeholder="Masukkan nama lengkap" autofocus>
 						<?php if (form_error('name')): ?>
 							<div class="invalid-feedback"><?= form_error('name') ?></div>
 						<?php endif; ?>
